@@ -1,0 +1,58 @@
+.fruit-form,
+.fruit-row,
+.fruit-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fruit-form { margin-top: 28px; }
+
+.fruit-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  background: white;
+  color: #111;
+  border-radius: 10px;
+}
+
+.fruit-form button,
+.fruit-actions button {
+  padding: 12px 18px;
+  background: white;
+  color: #111;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fruit-form button:disabled { opacity: 0.6; cursor: default; }
+
+.fruit-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.fruit-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 16px;
+  background: #242424;
+  border: 1px solid #444;
+  border-radius: 12px;
+}
+
+.fruit-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.fruit-form input:focus-visible,
+.fruit-form button:focus-visible,
+.fruit-actions button:focus-visible {
+  outline: 2px solid #aaa;
+  outline-offset: 3px;
+}

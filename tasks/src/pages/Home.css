@@ -1,0 +1,89 @@
+.home-page {
+  min-height: calc(100vh - 90px);
+  background: #f4f4f4;
+  padding: clamp(24px, 6vw, 88px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.profile-card {
+  width: min(1100px, 100%);
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 54px);
+  padding: clamp(24px, 4vw, 48px);
+  background: #111;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 24px;
+  box-shadow: 0 16px 35px #0002;
+}
+
+.profile-photo {
+  width: clamp(150px, 19vw, 230px);
+  flex-shrink: 0;
+  border: 2px solid #fff;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.profile-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+
+}
+
+.profile-label {
+  color: #bcbcbc;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  margin-bottom: 12px;
+}
+
+.profile-name {
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.profile-degree {
+  margin-top: 12px;
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+.profile-role {
+  margin-top: 12px;
+  color: #bcbcbc;
+  font-size: 1.05rem;
+}
+
+.task-link-wrap { margin-top: 24px; }
+
+.task-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+  background: #fff;
+  color: #111;
+  border: 1px solid #fff;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.task-link:hover { background: #dedede; }
+.task-link:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+
+@media (max-width: 640px) {
+  .profile-card { flex-direction: column; align-items: flex-start; }
+  .profile-photo { width: 150px; }
+}
+
