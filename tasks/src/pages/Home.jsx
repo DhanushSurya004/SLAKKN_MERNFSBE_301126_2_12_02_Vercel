@@ -15,6 +15,11 @@ const Home = () => {
             <div className="profile-name">Dhanush Surya Somasundaram</div>
             <div className="profile-degree">Master of Computer Applications</div>
             <div className="profile-role">Aspiring Software Developer</div>
+            <div className="profile-links">
+              <a href="https://github.com/DhanushSurya004" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/in/dhanush-surya-s-0838b33ab" target="_blank" rel="noreferrer">LinkedIn</a>
+              <a href="mailto:ds16062003@gmail.com">Gmail</a>
+            </div>
             <GoToTasks />
           </div>
         </div>
