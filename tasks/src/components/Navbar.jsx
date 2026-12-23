@@ -15,7 +15,7 @@ const Navbar = () => {
           <Link to="/tasks" className="hover:font-bold">Tasks</Link>
         </div>
       </div>
-      <div className="pt-[90px]">
+      <div className="pt-24">
         <AppRoutes />
       </div>
     </>

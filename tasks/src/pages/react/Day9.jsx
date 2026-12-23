@@ -4,11 +4,10 @@ import { Link } from "react-router-dom"
 const Day9 = () => {
   const [users, setUsers] = useState([])
   const [editId, setEditId] = useState(null)
-  const [editedUser, setEditedUser] = useState({})
+  const [editedUser, setEditedUser] = useState({ name: "", age: "", email: "" })
 
   const handleChange = (e) => {
-    const updateObject = { ...editedUser, [e.target.name]: e.target.value }
-    setEditedUser(updateObject)
+    setEditedUser({ ...editedUser, [e.target.name]: e.target.value })
   }
 
   const handleEdit = (index) => {
@@ -16,18 +15,16 @@ const Day9 = () => {
     setEditedUser({ ...users[index] })
   }
 
-  const editDatas = (index) => { 
+  const editDatas = (index) => {
     handleEdit(index)
   }
 
   const handleCancel = () => {
     setEditId(null)
-    setEditedUser({})
+    setEditedUser({ name: "", age: "", email: "" })
   }
 
   const handleSave = () => {
-    if (editId === null || !editedUser.name?.trim() || !editedUser.email?.trim()) return
-
     const copy = [...users]
     copy[editId] = { ...editedUser }
     setUsers(copy)
@@ -40,7 +37,7 @@ const Day9 = () => {
   }
 
   const handleDelete = (index) => {
-    setUsers((p) => p.filter((_, i) => i !== index))
+    setUsers((prev) => prev.filter((_, i) => i !== index))
     if (editId === index) {
       handleCancel()
     } else if (editId !== null && index < editId) {
@@ -54,72 +51,78 @@ const Day9 = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (!editedUser.name?.trim() || !editedUser.email?.trim()) return
-
-    setUsers((p) => [
-      ...p,
-      { ...editedUser, id: Math.max(0, ...p.map((user) => user.id)) + 1 },
+    setUsers((prev) => [
+      ...prev,
+      { ...editedUser, id: Math.max(0, ...prev.map((user) => user.id)) + 1 },
     ])
-    setEditedUser({})
+    setEditedUser({ name: "", age: "", email: "" })
   }
 
   const renderForm = () => (
-    <form className="grid gap-4" onSubmit={editId === null ? handleSubmit : handleUpdate}>
-      <input
-        className="w-full rounded-[10px] bg-white px-4 py-3 text-[#111] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#aaa]"
-        name="name"
-        value={editedUser.name ?? ""}
-        onChange={handleChange}
-        placeholder="Enter the Name"
-        aria-label="User name"
-        required
-      />
-      <input
-        className="w-full rounded-[10px] bg-white px-4 py-3 text-[#111] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#aaa]"
-        type="number"
-        name="age"
-        value={editedUser.age ?? ""}
-        onChange={handleChange}
-        placeholder="Enter the User Age"
-        aria-label="User age"
-        min="1"
-        required
-      />
-      <input
-        className="w-full rounded-[10px] bg-white px-4 py-3 text-[#111] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#aaa]"
-        type="email"
-        name="email"
-        value={editedUser.email ?? ""}
-        onChange={handleChange}
-        placeholder="Enter the User Email"
-        aria-label="User email"
-        required
-      />
-      <div className="mt-2 flex flex-wrap gap-3">
-        <button className="rounded-[10px] bg-white px-[18px] py-3 font-semibold text-[#111] enabled:cursor-pointer disabled:cursor-default disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#aaa]" type="submit">{editId === null ? "Add" : "Save"}</button>
-        {editId !== null && <button className="rounded-[10px] bg-white px-[18px] py-3 font-semibold text-[#111] enabled:cursor-pointer disabled:cursor-default disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#aaa]" type="button" onClick={handleCancel}>Cancel</button>}
-      </div>
-    </form>
+    <>
+      <form className="grid gap-4" onSubmit={editId === null ? handleSubmit : handleUpdate}>
+        <input
+          className="w-full rounded-xl bg-white px-4 py-3 text-neutral-950"
+          name="name"
+          value={editedUser.name}
+          onChange={handleChange}
+          placeholder="Enter the Name"
+          aria-label="User name"
+          required
+        />
+        <input
+          className="w-full rounded-xl bg-white px-4 py-3 text-neutral-950"
+          type="number"
+          name="age"
+          value={editedUser.age}
+          onChange={handleChange}
+          placeholder="Enter the User Age"
+          aria-label="User age"
+          min="1"
+          required
+        />
+        <input
+          className="w-full rounded-xl bg-white px-4 py-3 text-neutral-950"
+          type="email"
+          name="email"
+          value={editedUser.email}
+          onChange={handleChange}
+          placeholder="Enter the User Email"
+          aria-label="User email"
+          required
+        />
+        <div className="flex flex-wrap gap-3">
+          <button className="rounded-xl bg-white px-5 py-3 font-semibold text-neutral-950" type="submit">
+            {editId === null ? "Add" : "Save"}
+          </button>
+          {editId !== null && (
+            <button className="rounded-xl bg-white px-5 py-3 font-semibold text-neutral-950" type="button" onClick={handleCancel}>
+              Cancel
+            </button>
+          )}
+        </div>
+      </form>
+    </>
   )
 
   return (
     <>
-      <div className="min-h-[calc(100vh-90px)] bg-[#f4f4f4] p-[clamp(20px,4vw,56px)]">
-        <div className="mx-auto w-full max-w-[1100px] rounded-3xl border border-[#333] bg-[#111] p-[clamp(20px,4vw,48px)] text-white shadow-[0_12px_30px_#0002]">
+      <div className="min-h-screen bg-neutral-100 p-5 md:p-10 lg:p-14">
+        <div className="mx-auto w-full max-w-6xl rounded-3xl border border-neutral-700 bg-neutral-950 p-5 text-white shadow-xl md:p-10">
           {editId === null && renderForm()}
           <div className="mt-7 grid gap-4">
             {users.length === 0 ? (
               <div>Data Not Found</div>
             ) : users.map((user, index) => (
-              <div className="grid gap-2 rounded-[14px] border border-[#444] bg-[#242424] p-5 [overflow-wrap:anywhere]" key={user.id}>
+              <div className="grid gap-2 break-words rounded-xl border border-neutral-700 bg-neutral-800 p-5" key={user.id}>
                 {editId === index ? renderForm() : (
                   <>
-                    <div className="text-[1.4rem] font-bold">{user.name}</div>
+                    <div className="text-xl font-bold">{user.name}</div>
                     <div>Age {user.age}</div>
                     <div>{user.email}</div>
                     <div className="mt-2 flex flex-wrap gap-3">
-                      <button className="rounded-[10px] bg-white px-[18px] py-3 font-semibold text-[#111] enabled:cursor-pointer disabled:cursor-default disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#aaa]" type="button" onClick={() => editDatas(index)}>Edit</button>
-                      <button className="rounded-[10px] bg-white px-[18px] py-3 font-semibold text-[#111] enabled:cursor-pointer disabled:cursor-default disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#aaa]" type="button" onClick={() => deleteDatas(index)}>Delete</button>
+                      <button className="rounded-xl bg-white px-5 py-3 font-semibold text-neutral-950" type="button" onClick={() => editDatas(index)}>Edit</button>
+                      <button className="rounded-xl bg-white px-5 py-3 font-semibold text-neutral-950" type="button" onClick={() => deleteDatas(index)}>Delete</button>
                     </div>
                   </>
                 )}
@@ -127,7 +130,9 @@ const Day9 = () => {
             ))}
           </div>
           <div className="mt-9">
-            <Link className="inline-flex items-center gap-3 rounded-[10px] bg-white px-[18px] py-[10px] font-semibold text-[#111] no-underline hover:bg-[#dedede] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" to="/tasks/react">Back to React</Link>
+            <Link className="inline-flex rounded-xl bg-white px-5 py-2.5 font-semibold text-neutral-950 hover:bg-neutral-200" to="/tasks/react">
+              Back to React
+            </Link>
           </div>
         </div>
       </div>

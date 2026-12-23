@@ -9,24 +9,24 @@ const TaskCategory = ({ categories }) => {
 
   return (
     <>
-      <div className="min-h-[calc(100vh-90px)] bg-[#f4f4f4] p-[clamp(20px,4vw,56px)]">
-        <div className="mx-auto w-full max-w-[1100px] rounded-3xl border border-[#333] bg-[#111] p-[clamp(20px,4vw,48px)] text-white shadow-[0_12px_30px_#0002]">
+      <div className="min-h-screen bg-neutral-100 p-5 md:p-10 lg:p-14">
+        <div className="mx-auto w-full max-w-6xl rounded-3xl border border-neutral-700 bg-neutral-950 p-5 md:p-10 text-white shadow-xl">
           {category && (
             <>
-              <div className="mb-9 flex items-center gap-[clamp(14px,2vw,24px)]">
+              <div className="mb-9 flex items-center gap-4 md:gap-6">
                 <CategoryLogo folder={category.folder} />
-                <div className="text-[clamp(1.5rem,3.5vw,2.75rem)] font-bold leading-[1.15]">{category.name} Tasks</div>
+                <div className="text-2xl md:text-4xl font-bold leading-tight">{category.name} Tasks</div>
               </div>
               <div className="grid grid-cols-1 gap-7">
                 {category.days.map((day) => (
                   <div className="overflow-hidden rounded-xl" key={day}>
                     {category.slug === "react" && day >= 8 ? (
-                      <Link className="flex min-h-[88px] items-center justify-center rounded-xl bg-white p-6 text-[clamp(1.5rem,3vw,2rem)] font-bold text-[#111] no-underline hover:bg-[#e8e8e8] focus-visible:outline-2 focus-visible:-outline-offset-5 focus-visible:outline-[#111]" to={"/tasks/react/day-" + day}>
+                      <Link className="flex min-h-24 items-center justify-center rounded-xl bg-white p-6 text-2xl md:text-3xl font-bold text-neutral-950 no-underline hover:bg-neutral-100 focus-visible:outline-2 focus-visible:-outline-offset-5 focus-visible:outline-neutral-950" to={"/tasks/react/day-" + day}>
                         Day {day}
                       </Link>
                     ) : (
                     <a
-                      className="flex min-h-[88px] items-center justify-center rounded-xl bg-white p-6 text-[clamp(1.5rem,3vw,2rem)] font-bold text-[#111] no-underline hover:bg-[#e8e8e8] focus-visible:outline-2 focus-visible:-outline-offset-5 focus-visible:outline-[#111]"
+                      className="flex min-h-24 items-center justify-center rounded-xl bg-white p-6 text-2xl md:text-3xl font-bold text-neutral-950 no-underline hover:bg-neutral-100 focus-visible:outline-2 focus-visible:-outline-offset-5 focus-visible:outline-neutral-950"
                       href={repository + "/tree/" + commit + "/" + category.folder + "/Day%20" + day}
                       target="_blank"
                       rel="noreferrer"
@@ -40,7 +40,7 @@ const TaskCategory = ({ categories }) => {
             </>
           )}
           <div className="mt-9">
-            <Link className="inline-flex items-center gap-3 rounded-[10px] bg-white px-[18px] py-[10px] font-semibold text-[#111] no-underline hover:bg-[#dedede] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" to="/tasks">Back to Tasks</Link>
+            <Link className="inline-flex items-center gap-3 rounded-xl bg-white px-5 py-2.5 font-semibold text-neutral-950 no-underline hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" to="/tasks">Back to Tasks</Link>
           </div>
         </div>
       </div>
